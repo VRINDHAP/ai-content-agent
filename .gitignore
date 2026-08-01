@@ -1,0 +1,51 @@
+# ==============================================================================
+# Git Ignore Configuration
+# ==============================================================================
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+# Environment & Secrets
+.env
+.env.local
+.env.production
+.env.development
+*.pem
+*.key
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+*.log
+
+# Node / Frontend
+node_modules/
+.next/
+out/
+build/
+dist/
+.npm
+.yarn/
+*.log
+
+# Docker
+docker-data/
+postgres_data/
+
+# IDE / Editors
+.vscode/
+.idea/
+*.swp
+*.swo

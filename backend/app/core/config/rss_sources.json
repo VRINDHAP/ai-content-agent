@@ -1,0 +1,68 @@
+[
+  {
+    "name": "OpenAI Blog",
+    "base_url": "https://openai.com",
+    "rss_url": "https://openai.com/news/rss.xml",
+    "source_type": "RSS"
+  },
+  {
+    "name": "Anthropic News",
+    "base_url": "https://www.anthropic.com",
+    "rss_url": "https://www.anthropic.com/feed.xml",
+    "source_type": "RSS"
+  },
+  {
+    "name": "Google DeepMind Blog",
+    "base_url": "https://deepmind.google",
+    "rss_url": "https://deepmind.google/blog/rss.xml",
+    "source_type": "RSS"
+  },
+  {
+    "name": "Google AI Blog",
+    "base_url": "https://research.google",
+    "rss_url": "https://research.google/blog/rss/",
+    "source_type": "RSS"
+  },
+  {
+    "name": "Meta AI Blog",
+    "base_url": "https://ai.meta.com",
+    "rss_url": "https://ai.meta.com/blog/rss/",
+    "source_type": "RSS"
+  },
+  {
+    "name": "Mistral AI News",
+    "base_url": "https://mistral.ai",
+    "rss_url": "https://mistral.ai/news/index.xml",
+    "source_type": "RSS"
+  },
+  {
+    "name": "Hugging Face Blog",
+    "base_url": "https://huggingface.co",
+    "rss_url": "https://huggingface.co/blog/feed.xml",
+    "source_type": "RSS"
+  },
+  {
+    "name": "NVIDIA AI Blog",
+    "base_url": "https://blogs.nvidia.com",
+    "rss_url": "https://blogs.nvidia.com/feed/",
+    "source_type": "RSS"
+  },
+  {
+    "name": "Microsoft AI Blog",
+    "base_url": "https://blogs.microsoft.com",
+    "rss_url": "https://blogs.microsoft.com/ai/feed/",
+    "source_type": "RSS"
+  },
+  {
+    "name": "TechCrunch AI",
+    "base_url": "https://techcrunch.com",
+    "rss_url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+    "source_type": "RSS"
+  },
+  {
+    "name": "VentureBeat AI",
+    "base_url": "https://venturebeat.com",
+    "rss_url": "https://venturebeat.com/category/ai/feed/",
+    "source_type": "RSS"
+  }
+]

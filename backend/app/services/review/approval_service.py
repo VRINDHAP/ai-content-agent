@@ -72,8 +72,8 @@ class ApprovalService:
 
         # Create Approval audit record
         approval_record = Approval(
-            content_id=content_id,
-            user_id=user_id,
+            generated_content_id=content_id,
+            approved_by=user_id,
             status=decision_status,
             comment=request.comment,
             approved_at=now
@@ -97,8 +97,8 @@ class ApprovalService:
 
         return ApprovalRecordResponse(
             id=approval_record.id,
-            content_id=approval_record.content_id,
-            approved_by=approval_record.user_id,
+            content_id=approval_record.generated_content_id,
+            approved_by=approval_record.approved_by,
             status=approval_record.status,
             comment=approval_record.comment,
             approved_at=approval_record.approved_at

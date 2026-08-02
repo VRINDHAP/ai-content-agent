@@ -6,15 +6,14 @@ from datetime import datetime
 from typing import Optional
 import uuid
 from pydantic import BaseModel, ConfigDict
-from app.models.approval import ApprovalAction
+from app.models.approval import ApprovalStatus
 
 
 class ApprovalBase(BaseModel):
-    content_id: uuid.UUID
-    user_id: Optional[uuid.UUID] = None
-    action: ApprovalAction = ApprovalAction.PENDING
-    comments: Optional[str] = None
-    edited_content: Optional[str] = None
+    generated_content_id: uuid.UUID
+    approved_by: Optional[uuid.UUID] = None
+    status: ApprovalStatus = ApprovalStatus.PENDING
+    comment: Optional[str] = None
 
 
 class ApprovalCreate(ApprovalBase):
@@ -22,14 +21,12 @@ class ApprovalCreate(ApprovalBase):
 
 
 class ApprovalUpdate(BaseModel):
-    action: Optional[ApprovalAction] = None
-    comments: Optional[str] = None
-    edited_content: Optional[str] = None
+    status: Optional[ApprovalStatus] = None
+    comment: Optional[str] = None
 
 
 class ApprovalResponse(ApprovalBase):
     id: uuid.UUID
-    created_at: datetime
-    updated_at: datetime
+    approved_at: Optional[datetime] = None
 
     model_config = ConfigDict(from_attributes=True)

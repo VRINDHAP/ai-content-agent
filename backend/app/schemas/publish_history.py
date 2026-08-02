@@ -6,15 +6,15 @@ from datetime import datetime
 from typing import Optional
 import uuid
 from pydantic import BaseModel, ConfigDict
-from app.models.publish_history import PublishStatus, TargetPlatform
+from app.models.publish_history import PublishPlatform
 
 
 class PublishHistoryBase(BaseModel):
-    content_id: uuid.UUID
-    platform: TargetPlatform
-    status: PublishStatus
-    platform_post_id: Optional[str] = None
-    error_message: Optional[str] = None
+    generated_content_id: uuid.UUID
+    platform: PublishPlatform
+    published_by: Optional[uuid.UUID] = None
+    post_url: Optional[str] = None
+    status: str = "SUCCESS"
 
 
 class PublishHistoryCreate(PublishHistoryBase):
@@ -24,7 +24,5 @@ class PublishHistoryCreate(PublishHistoryBase):
 class PublishHistoryResponse(PublishHistoryBase):
     id: uuid.UUID
     published_at: datetime
-    created_at: datetime
-    updated_at: datetime
 
     model_config = ConfigDict(from_attributes=True)

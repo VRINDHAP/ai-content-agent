@@ -11,9 +11,9 @@ from app.models.user import UserRole
 
 
 class UserBase(BaseModel):
+    name: str
     email: EmailStr
-    full_name: str
-    role: UserRole = UserRole.REVIEWER
+    role: UserRole = UserRole.EDITOR
     is_active: bool = True
 
 
@@ -22,8 +22,8 @@ class UserCreate(UserBase):
 
 
 class UserUpdate(BaseModel):
+    name: Optional[str] = None
     email: Optional[EmailStr] = None
-    full_name: Optional[str] = None
     password: Optional[str] = None
     role: Optional[UserRole] = None
     is_active: Optional[bool] = None

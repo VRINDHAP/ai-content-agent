@@ -48,7 +48,7 @@ class ContentDetailResponse(BaseModel):
     news_url: str
     summary: str
     importance_score: float
-    category: str
+    category: Optional[str] = "General AI"
     instagram_caption: str
     whatsapp_message: str
     hashtags: str

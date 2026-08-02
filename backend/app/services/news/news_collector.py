@@ -47,7 +47,7 @@ class NewsCollectorEngine:
             logger.error("Failed to load RSS sources configuration: %s", exc)
             return []
 
-    async def run() -> Dict[str, int]:
+    async def run(self) -> Dict[str, int]:
         """
         Executes the news collection cycle across all configured RSS feeds.
         Returns execution statistics dictionary.

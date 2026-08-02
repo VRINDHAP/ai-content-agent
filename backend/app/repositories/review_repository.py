@@ -51,8 +51,8 @@ class ReviewRepository(BaseRepository[GeneratedContent]):
     async def has_user_approved(self, content_id: uuid.UUID, user_id: uuid.UUID) -> bool:
         """Checks if the user has already submitted an approval/rejection record for this content item."""
         statement = select(Approval).where(
-            Approval.content_id == content_id,
-            Approval.user_id == user_id
+            Approval.generated_content_id == content_id,
+            Approval.approved_by == user_id
         )
         result = await self.session.execute(statement)
         return result.scalars().first() is not None

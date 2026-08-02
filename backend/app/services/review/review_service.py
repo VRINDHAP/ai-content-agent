@@ -56,7 +56,7 @@ class ReviewService:
         news_url = item.news.url if item.news else ""
         summary = item.news.summary if item.news and item.news.summary else ""
         importance_score = item.news.importance_score if item.news else 0.0
-        category = item.news.category if item.news else "General AI"
+        category = item.news.category if (item.news and item.news.category) else "General AI"
 
         return ContentDetailResponse(
             id=item.id,

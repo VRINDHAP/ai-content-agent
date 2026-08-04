@@ -3,9 +3,9 @@ News Article Feed Parser & Normalizer.
 Extracts title, url, author, published_at timestamp, and summary/content from feed entries.
 """
 
+import calendar
 from dataclasses import dataclass
 from datetime import datetime, timezone
-import time
 from typing import Any, Dict, List, Optional
 from app.core.logging import logger
 
@@ -28,7 +28,8 @@ class NewsParser:
     def parse_entry(entry: Dict[str, Any]) -> Optional[ParsedNewsItem]:
         """
         Parses a single feed entry into a ParsedNewsItem instance.
-        Validates required fields (title, url).
+        Validates required fields (title, url, published_at).
+        Skips articles without a publication date.
         """
         title = entry.get("title", "").strip()
         url = entry.get("link", "").strip()
@@ -37,13 +38,16 @@ class NewsParser:
             logger.debug("Skipping entry missing title or URL: %s", entry)
             return None
 
+        # Extract & parse published timestamp (Required by Rule 9)
+        published_at = NewsParser._extract_date(entry)
+        if not published_at:
+            logger.debug("Skipping entry missing publication date: '%s'", title)
+            return None
+
         # Extract Author
         author = entry.get("author") or entry.get("author_detail", {}).get("name")
         if isinstance(author, str):
             author = author.strip()
-
-        # Extract & parse published timestamp
-        published_at = NewsParser._extract_date(entry)
 
         # Extract summary and content
         summary = entry.get("summary") or entry.get("description")
@@ -70,16 +74,16 @@ class NewsParser:
 
     @staticmethod
     def _extract_date(entry: Dict[str, Any]) -> Optional[datetime]:
-        """Parses entry publication timestamp into a timezone-aware datetime."""
+        """Parses entry publication timestamp into a timezone-aware UTC datetime. Returns None if missing."""
         parsed_time = entry.get("published_parsed") or entry.get("updated_parsed")
         if parsed_time:
             try:
-                dt = datetime.fromtimestamp(time.mktime(parsed_time), tz=timezone.utc)
+                dt = datetime.fromtimestamp(calendar.timegm(parsed_time), tz=timezone.utc)
                 return dt
             except Exception as exc:
                 logger.debug("Failed to parse timestamp struct for entry '%s': %s", entry.get("title"), exc)
 
-        return datetime.now(timezone.utc)
+        return None
 
     @classmethod
     def parse_entries(cls, entries: List[Dict[str, Any]]) -> List[ParsedNewsItem]:

@@ -30,7 +30,7 @@ class ReviewRepository(BaseRepository[GeneratedContent]):
             .options(selectinload(GeneratedContent.news))
             .join(News)
             .where(
-                GeneratedContent.generation_status.in_(["PENDING", "GENERATED", "REVIEW"]),
+                GeneratedContent.generation_status.in_(["PENDING_REVIEW", "GENERATED", "REVIEW"]),
                 News.status.notin_([NewsStatus.APPROVED, NewsStatus.REJECTED, NewsStatus.PUBLISHED])
             )
             .order_by(GeneratedContent.created_at.desc())

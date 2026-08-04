@@ -58,6 +58,10 @@ class Settings(BaseSettings):
     # AI API Keys
     GEMINI_API_KEY: Optional[str] = None
 
+    # News Collection Settings
+    NEWS_MAX_AGE_HOURS: int = 24
+    MAX_ARTICLES_PER_SOURCE: int = 10
+
 
 # Instantiate single configuration instance for application lifecycle
 settings = Settings()

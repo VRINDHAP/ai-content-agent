@@ -1,6 +1,6 @@
 """
 Google Gemini API Async Client Wrapper.
-Uses google-genai SDK with model gemini-2.5-flash.
+Uses google-genai SDK with model gemini-flash-latest.
 Implements 3 retries with exponential backoff and error logging.
 """
 
@@ -12,7 +12,7 @@ from google.genai import types
 from app.core.config import settings
 from app.core.logging import logger
 
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-flash-latest"
 
 
 class GeminiClient:
